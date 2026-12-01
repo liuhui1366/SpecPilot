@@ -1,0 +1,11 @@
+# The blind evaluation verifies the original bytes of these files with SHA-256.
+agent.py -text
+domain.py -text
+investigation.py -text
+vendor/spec_diff.py -text
+data/Rev-A.md -text
+data/Rev-B.md -text
+evaluation/blind-input.json -text
+evaluation/blind-freeze.json -text
+evaluation/blind-predictions.json -text
+evaluation/blind-gold.json -text
