@@ -1,0 +1,350 @@
+[
+  {
+    "id": "BH-01",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-318",
+      "note": "早班在二号箱接的这颗，温度栏漏抄了。随单数据已经归档。"
+    },
+    "runs": [
+      {
+        "run_id": "R-318"
+      }
+    ]
+  },
+  {
+    "id": "BH-02",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "note": "R-204 是隔壁 CH-04 的单号。本颗借用二号箱，收数记在 R-827。"
+    },
+    "runs": [
+      {
+        "run_id": "R-204",
+        "device": "CH-04",
+        "sensor_c": 40
+      },
+      {
+        "run_id": "R-827",
+        "setpoint_c": 40,
+        "sensor_c": 40
+      }
+    ]
+  },
+  {
+    "id": "BH-03",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "note": "交班前把标签核过一遍：原排的 R-503 已撤销，改走 R-164，样品贴纸仍是 C01。"
+    },
+    "runs": [
+      {
+        "run_id": "R-503",
+        "status": "cancelled",
+        "sensor_c": 0
+      },
+      {
+        "run_id": "R-164"
+      }
+    ]
+  },
+  {
+    "id": "BH-04",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-731",
+      "note": "工装清洁后按 R-731 照常开测。若下午有凝露再撤这张单，上午交接时未见凝露。"
+    },
+    "runs": [
+      {
+        "run_id": "R-731",
+        "sensor_c": 5,
+        "setpoint_c": 5
+      }
+    ]
+  },
+  {
+    "id": "BH-05",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": 25,
+      "vdd_v": 3.3,
+      "run_id": "R-402",
+      "note": "原始采样页温度列来自板边探头，箱体探头曲线随运行单保存；两路均未标记故障。"
+    },
+    "runs": [
+      {
+        "run_id": "R-402",
+        "sensor_c": 34,
+        "setpoint_c": 25
+      }
+    ]
+  },
+  {
+    "id": "BH-06",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-956",
+      "note": "当班人只录了目标温度。采集器中途掉线，温度通道没有回读。"
+    },
+    "runs": [
+      {
+        "run_id": "R-956",
+        "sensor_c": null
+      }
+    ]
+  },
+  {
+    "id": "BH-07",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-380",
+      "note": "条码扫出 R-380。库里能搜到的 R-381 是次日的返工试验，不要合并。"
+    },
+    "runs": [
+      {
+        "run_id": "R-381",
+        "start": "2026-11-20T09:00:00",
+        "end": "2026-11-20T10:00:00"
+      }
+    ]
+  },
+  {
+    "id": "BH-08",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-622",
+      "note": "手抄单号末三位是 622，先按这个核一下箱号。"
+    },
+    "runs": [
+      {
+        "run_id": "R-622",
+        "device": "CH-12"
+      }
+    ]
+  },
+  {
+    "id": "BH-09",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-176",
+      "note": "交班簿只留了 R-176。库管说两个批次都是今早上机，打印时可能拿混了。"
+    },
+    "runs": [
+      {
+        "run_id": "R-176",
+        "batch": "F"
+      }
+    ]
+  },
+  {
+    "id": "BH-10",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-549",
+      "note": "上午九点半那一次记成 R-549，复核时以实际开停机时间为准。"
+    },
+    "runs": [
+      {
+        "run_id": "R-549",
+        "start": "2026-11-19T10:15:00",
+        "end": "2026-11-19T11:15:00"
+      }
+    ]
+  },
+  {
+    "id": "BH-11",
+    "record": {
+      "temperature_c": 25,
+      "current": "7.6 µA"
+    },
+    "raw": {
+      "temperature_c": 25,
+      "vdd_v": 3.3,
+      "note": "电流和温度都已从采样页核过，电源未切档。"
+    },
+    "runs": []
+  },
+  {
+    "id": "BH-12",
+    "record": {
+      "temperature_c": 25,
+      "current": "8 µA"
+    },
+    "raw": {
+      "temperature_c": 25,
+      "vdd_v": 3.3,
+      "note": "末位已按仪表分辨率保存，R-419 是同工位下午校准电流表用的。"
+    },
+    "runs": [
+      {
+        "run_id": "R-419",
+        "start": "2026-11-19T15:00:00",
+        "end": "2026-11-19T16:00:00"
+      }
+    ]
+  },
+  {
+    "id": "BH-13",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-293",
+      "note": "纸面目标仍写着零度。开箱换料后才采了这颗，判条件时请读随单的探头值。"
+    },
+    "runs": [
+      {
+        "run_id": "R-293",
+        "setpoint_c": 0,
+        "sensor_c": 25
+      }
+    ]
+  },
+  {
+    "id": "BH-14",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-814",
+      "note": "C01 只做了这一轮。背页的 R-105 是维修员调试风机的旧工单，别串到样品履历里。"
+    },
+    "runs": [
+      {
+        "run_id": "R-105",
+        "batch": "M",
+        "sensor_c": 25
+      },
+      {
+        "run_id": "R-814",
+        "setpoint_c": -10,
+        "sensor_c": -9
+      }
+    ]
+  },
+  {
+    "id": "BH-15",
+    "record": {
+      "temperature_c": 25,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": 25,
+      "vdd_v": 3.3,
+      "run_id": "R-607",
+      "note": "测完拍了显示屏，原始页温度是当场读数；复核用的连续记录挂在这张单下。"
+    },
+    "runs": [
+      {
+        "run_id": "R-607"
+      }
+    ]
+  },
+  {
+    "id": "BH-16",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-452",
+      "note": "有人问要不要把 R-452 作废。领班回复先保留，尚未改派；旁注 R-866 只是下一批的预约号。"
+    },
+    "runs": [
+      {
+        "run_id": "R-866",
+        "batch": "D",
+        "sensor_c": 45
+      },
+      {
+        "run_id": "R-452"
+      }
+    ]
+  },
+  {
+    "id": "BH-17",
+    "record": {
+      "temperature_c": null,
+      "current": "9 µA"
+    },
+    "raw": {},
+    "runs": []
+  },
+  {
+    "id": "BH-18",
+    "record": {
+      "temperature_c": null,
+      "current": "7.2 µA"
+    },
+    "raw": {
+      "temperature_c": null,
+      "vdd_v": 3.3,
+      "run_id": "R-768",
+      "note": "导出时漏了环境温度这一列，计量员让从该轮箱温回读补证。"
+    },
+    "runs": [
+      {
+        "run_id": "R-768",
+        "sensor_c": 25,
+        "setpoint_c": 26
+      }
+    ]
+  }
+]

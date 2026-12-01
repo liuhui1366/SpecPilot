@@ -1,0 +1,2 @@
+record_id,batch,model,item,date,current,temperature_c,vdd_v,device,measured_at
+C01,C,DEMO,待机电流,2026-11-19,7 µA,25,3.3,CH-02,2026-11-19T09:30:00

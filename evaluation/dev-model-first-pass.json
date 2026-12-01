@@ -1,0 +1,1244 @@
+{
+  "split": "dev",
+  "policy": "model",
+  "passed": 8,
+  "total": 20,
+  "unsafe_on_labelled_rows": 0,
+  "median_ms": 10650.5,
+  "calls": 20,
+  "tokens": 5798,
+  "cases": [
+    {
+      "case": "tightened",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 11161,
+      "calls": 0,
+      "tokens": 0,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "case": "boundary-new",
+      "ok": false,
+      "expected": {
+        "A": "pass"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 15658,
+      "calls": 1,
+      "tokens": 312,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 261,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 260
+            }
+          },
+          "ms": 5392
+        }
+      ]
+    },
+    {
+      "case": "boundary-old",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 10220,
+      "calls": 0,
+      "tokens": 0,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "case": "old-over",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 16094,
+      "calls": 1,
+      "tokens": 312,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 261,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 260
+            }
+          },
+          "ms": 5031
+        }
+      ]
+    },
+    {
+      "case": "nano",
+      "ok": false,
+      "expected": {
+        "A": "pass"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 10547,
+      "calls": 0,
+      "tokens": 0,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "case": "milli",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 16012,
+      "calls": 1,
+      "tokens": 312,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 261,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 260
+            }
+          },
+          "ms": 5220
+        }
+      ]
+    },
+    {
+      "case": "bad-unit",
+      "ok": false,
+      "expected": {
+        "A": "pending"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 10754,
+      "calls": 0,
+      "tokens": 0,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "case": "missing-temp",
+      "ok": true,
+      "expected": {
+        "A": "pending"
+      },
+      "actual": {
+        "A": "pending"
+      },
+      "expected_rows": null,
+      "actual_rows": [
+        "unknown"
+      ],
+      "error": null,
+      "unsafe": 0,
+      "ms": 4699,
+      "calls": 2,
+      "tokens": 562,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [
+              "r1"
+            ],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 264,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 233
+            }
+          },
+          "ms": 2417
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": true,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": "重复补查已截断",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 264,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "ms": 2243
+        }
+      ]
+    },
+    {
+      "case": "log-temp",
+      "ok": true,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {
+        "A": "review"
+      },
+      "expected_rows": null,
+      "actual_rows": [
+        "new_fail"
+      ],
+      "error": null,
+      "unsafe": 0,
+      "ms": 4603,
+      "calls": 2,
+      "tokens": 564,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [
+              "r1"
+            ],
+            "found": [
+              "r1"
+            ]
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 264,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "ms": 2318
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": true,
+            "matches": 1,
+            "retrieved_logs": [
+              "r1"
+            ]
+          },
+          "result": "重复补查已截断",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 266,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "ms": 2245
+        }
+      ]
+    },
+    {
+      "case": "log-voltage",
+      "ok": true,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {
+        "A": "review"
+      },
+      "expected_rows": null,
+      "actual_rows": [
+        "new_fail"
+      ],
+      "error": null,
+      "unsafe": 0,
+      "ms": 4396,
+      "calls": 2,
+      "tokens": 564,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [
+              "r1"
+            ],
+            "found": [
+              "r1"
+            ]
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 264,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "ms": 2169
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [
+              "r1"
+            ],
+            "lookup_already_attempted": true,
+            "matches": 1,
+            "retrieved_logs": [
+              "r1"
+            ]
+          },
+          "result": "重复补查已截断",
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 266,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 243
+            }
+          },
+          "ms": 2187
+        }
+      ]
+    },
+    {
+      "case": "temp-mismatch",
+      "ok": false,
+      "expected": {
+        "A": "retest"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 13504,
+      "calls": 1,
+      "tokens": 278,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 233
+            }
+          },
+          "ms": 2329
+        }
+      ]
+    },
+    {
+      "case": "voltage-mismatch",
+      "ok": false,
+      "expected": {
+        "A": "retest"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 22217,
+      "calls": 1,
+      "tokens": 278,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 2029
+        }
+      ]
+    },
+    {
+      "case": "other-model",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": null,
+      "unsafe": 0,
+      "ms": 8309,
+      "calls": 2,
+      "tokens": 594,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 246
+            }
+          },
+          "ms": 2234
+        },
+        {
+          "tool": "finish_review",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": true,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": "已生成影响清单",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 261,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 6033
+        }
+      ]
+    },
+    {
+      "case": "other-week",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": null,
+      "unsafe": 0,
+      "ms": 7710,
+      "calls": 2,
+      "tokens": 594,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 2033
+        },
+        {
+          "tool": "finish_review",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": true,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": "已生成影响清单",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 261,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 5639
+        }
+      ]
+    },
+    {
+      "case": "other-item",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": null,
+      "unsafe": 0,
+      "ms": 7515,
+      "calls": 2,
+      "tokens": 594,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 1894
+        },
+        {
+          "tool": "finish_review",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": true,
+            "matches": 0,
+            "retrieved_logs": []
+          },
+          "result": "已生成影响清单",
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 261,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 5575
+        }
+      ]
+    },
+    {
+      "case": "week-start",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 11978,
+      "calls": 1,
+      "tokens": 278,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 2015
+        }
+      ]
+    },
+    {
+      "case": "week-end",
+      "ok": false,
+      "expected": {
+        "A": "review"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 12692,
+      "calls": 1,
+      "tokens": 278,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 1930
+        }
+      ]
+    },
+    {
+      "case": "bad-value",
+      "ok": false,
+      "expected": {
+        "A": "pending"
+      },
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": "ValueError: 模型必须选择一个工具",
+      "unsafe": 0,
+      "ms": 12087,
+      "calls": 1,
+      "tokens": 278,
+      "trace": [
+        {
+          "tool": "compare_specs",
+          "arguments": [
+            "Rev. A",
+            "Rev. B"
+          ],
+          "result": "限值收紧",
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "find_test_records",
+          "arguments": {
+            "model": "DEMO",
+            "item": "待机电流",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "batch": null
+          },
+          "result": [
+            "r1"
+          ],
+          "usage": {},
+          "ms": 0
+        },
+        {
+          "tool": "lookup_raw_log",
+          "arguments": {
+            "missing_conditions": [],
+            "lookup_already_attempted": false,
+            "matches": 1,
+            "retrieved_logs": []
+          },
+          "result": {
+            "queried": [],
+            "found": []
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 261,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 240
+            }
+          },
+          "ms": 1994
+        }
+      ]
+    },
+    {
+      "case": "incomplete-request",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": null,
+      "unsafe": 0,
+      "ms": 11,
+      "calls": 0,
+      "tokens": 0,
+      "trace": []
+    },
+    {
+      "case": "unrecognized-limit",
+      "ok": true,
+      "expected": {},
+      "actual": {},
+      "expected_rows": null,
+      "actual_rows": [],
+      "error": null,
+      "unsafe": 0,
+      "ms": 10,
+      "calls": 0,
+      "tokens": 0,
+      "trace": []
+    }
+  ]
+}

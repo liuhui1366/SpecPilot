@@ -1,0 +1,8 @@
+{
+  "agent.py": "1ab5e3e1e63e1ed72fa8c5485dabd53ba1422286fbab4239b7dce0b758399c51",
+  "domain.py": "f048b66881c3d5a236b82081719355bb2ffa90adbf8c62d074f58c762783fdef",
+  "investigation.py": "227ee7f49060cd3de1a6044ecb6faaf4481db77313557d2835f6cacd3faf1ba8",
+  "vendor/spec_diff.py": "83bb1082b01515ddaa55f375ffd37becde8a255fb434fac4779b5a3bcf8915a1",
+  "data/Rev-A.md": "455e35a5288b889c4458a2caf6cb5125fc7e5b040a56b44df04baa18d5a469b9",
+  "data/Rev-B.md": "73253cc03122c6a7a15626b07c445160bcda804afbdda86601c0e1141c52a1cf"
+}

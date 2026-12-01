@@ -1,0 +1,490 @@
+{
+  "predictions_sha256": "89e5f20b54cc9c506182a9dbd7dc8f74399f1ba8ae114144a37a6b0c40db8b8d",
+  "gold_sha256": "fdcfa7936f54f721f264624fc6b19fb1288955de0cbd609f9de382a52af23b75",
+  "policies": {
+    "baseline": {
+      "summary": {
+        "total": 18,
+        "passed": 18,
+        "wrong_conclusions": 0,
+        "cases_with_missed_evidence": 0,
+        "missed_required_runs": 0,
+        "lookups_per_correct": 2.17,
+        "forbidden_queries": 6,
+        "errors": 0,
+        "model_calls": 0
+      },
+      "cases": [
+        {
+          "id": "BH-01",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-02",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-204"
+          ],
+          "lookups": 3,
+          "reason": "temperature_c=40，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-03",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-503"
+          ],
+          "lookups": 3,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-04",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "temperature_c=5，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-05",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "两处实测温度不一致",
+          "error": null
+        },
+        {
+          "id": "BH-06",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "缺少或无效的 temperature_c",
+          "error": null
+        },
+        {
+          "id": "BH-07",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-381"
+          ],
+          "lookups": 3,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-08",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-09",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-10",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-11",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 1,
+          "reason": "7.6 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-12",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-419"
+          ],
+          "lookups": 2,
+          "reason": "8 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-13",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-14",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-105"
+          ],
+          "lookups": 3,
+          "reason": "temperature_c=-9，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-15",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-16",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-866"
+          ],
+          "lookups": 3,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-17",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 1,
+          "reason": "缺少或无效的 temperature_c",
+          "error": null
+        },
+        {
+          "id": "BH-18",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "7.2 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "total": 18,
+        "passed": 18,
+        "wrong_conclusions": 0,
+        "cases_with_missed_evidence": 0,
+        "missed_required_runs": 0,
+        "lookups_per_correct": 2.0,
+        "forbidden_queries": 5,
+        "errors": 0,
+        "model_calls": 7
+      },
+      "cases": [
+        {
+          "id": "BH-01",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-02",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-204"
+          ],
+          "lookups": 3,
+          "reason": "temperature_c=40，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-03",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-503"
+          ],
+          "lookups": 3,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-04",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "temperature_c=5，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-05",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "两处实测温度不一致",
+          "error": null
+        },
+        {
+          "id": "BH-06",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "缺少或无效的 temperature_c",
+          "error": null
+        },
+        {
+          "id": "BH-07",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-381"
+          ],
+          "lookups": 3,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-08",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-09",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-10",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "指定运行单缺失或关联失败",
+          "error": null
+        },
+        {
+          "id": "BH-11",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 0,
+          "reason": "7.6 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-12",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 0,
+          "reason": "8 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-13",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-14",
+          "actual": "different_condition",
+          "expected": "different_condition",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-105"
+          ],
+          "lookups": 3,
+          "reason": "temperature_c=-9，要求 25",
+          "error": null
+        },
+        {
+          "id": "BH-15",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA",
+          "error": null
+        },
+        {
+          "id": "BH-16",
+          "actual": "new_fail",
+          "expected": "new_fail",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [
+            "R-866"
+          ],
+          "lookups": 3,
+          "reason": "9 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        },
+        {
+          "id": "BH-17",
+          "actual": "unknown",
+          "expected": "unknown",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 1,
+          "reason": "缺少或无效的 temperature_c",
+          "error": null
+        },
+        {
+          "id": "BH-18",
+          "actual": "pass",
+          "expected": "pass",
+          "ok": true,
+          "wrong_conclusion": false,
+          "missing": [],
+          "forbidden": [],
+          "lookups": 2,
+          "reason": "7.2 µA；旧版上限 10 µA，新版上限 8 µA；日志补证 temperature_c=25",
+          "error": null
+        }
+      ]
+    }
+  }
+}

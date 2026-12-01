@@ -1,0 +1,8 @@
+record_id,batch,model,item,date,current,temperature_c,vdd_v,device,measured_at
+A01,A,DEMO,待机电流,2026-11-17,9 µA,25,3.3
+B01,B,DEMO,待机电流,2026-11-18,0.007 mA,25,3.3
+C01,C,DEMO,待机电流,2026-11-19,9 µA,,3.3,CH-02,2026-11-19T09:30:00
+D01,D,DEMO,待机电流,2026-11-20,9 µA,85,3.3
+X01,X,OTHER,待机电流,2026-11-18,9 µA,25,3.3
+Y01,Y,DEMO,待机电流,2026-11-26,7 µA,25,3.3
+

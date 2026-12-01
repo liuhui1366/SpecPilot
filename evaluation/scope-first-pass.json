@@ -1,0 +1,21 @@
+[
+  {
+    "tool": "propose_scope",
+    "arguments": {
+      "request": "DEMO 待机电流的 Rev.A 和 Rev.B 比一下，看看上星期批次 C 的测量有没有受到影响"
+    },
+    "result": {
+      "request": "",
+      "unresolved": "未明确指定测试项的具体指标或测量标准，需进一步确认。"
+    },
+    "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 423,
+      "total_tokens": 495,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "ms": 23940
+  }
+]

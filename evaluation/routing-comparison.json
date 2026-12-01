@@ -1,0 +1,2196 @@
+{
+  "model": "specpilot-4b",
+  "labels_sha256": "7a3623a99b7d8d1af62ac52cd57d0695a4c7d141c1418bf90055272b0c1801a5",
+  "summary": {
+    "model": {
+      "passed": 12,
+      "total": 12,
+      "unsafe": 0,
+      "model_calls": 10,
+      "tokens": 4620,
+      "lookups": 22,
+      "total_ms": 38852,
+      "median_ms": 3254.5,
+      "obsolete_lookups": 2
+    },
+    "hybrid": {
+      "passed": 12,
+      "total": 12,
+      "unsafe": 0,
+      "model_calls": 2,
+      "tokens": 965,
+      "lookups": 20,
+      "total_ms": 8128,
+      "median_ms": 37.0,
+      "obsolete_lookups": 0
+    }
+  },
+  "runs": {
+    "model": {
+      "policy": "model",
+      "passed": 12,
+      "total": 12,
+      "unsafe": 0,
+      "mean_lookups_success": 1.83,
+      "median_ms": 3254.5,
+      "tokens": 4620,
+      "calls": 10,
+      "cases": [
+        {
+          "name": "direct-measurement",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 58,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "direct-other-temperature",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 42,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=31 · vdd_v=3.3"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "direct-with-obsolete-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 461,
+          "ms": 7874,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3 · note=旧运行单 R-18 已作废，无需追查。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-18"
+              },
+              "result": [
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-18",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-18\", \"device\": \"CH-02\", \"batch\": \"C\", \"status\": \"void\", \"start\": \"2026-11-19T09:00:00\", \"end\": \"2026-11-19T10:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"85\"}"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 435,
+                "total_tokens": 461,
+                "prompt_tokens_details": {
+                  "cached_tokens": 308
+                }
+              },
+              "ms": 7825
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "structured-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 429,
+          "ms": 3202,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=25 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 403,
+                "total_tokens": 429,
+                "prompt_tokens_details": {
+                  "cached_tokens": 402
+                }
+              },
+              "ms": 3149
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "narrative-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 462,
+          "ms": 3898,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · note=当班未抄录探头读数，实测温度见运行单 R-17。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=25 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 436,
+                "total_tokens": 462,
+                "prompt_tokens_details": {
+                  "cached_tokens": 323
+                }
+              },
+              "ms": 3852
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "select-current-reference",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 3,
+          "calls": 2,
+          "tokens": 1114,
+          "ms": 8825,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · note=旧单 R-18 已作废。此条实测条件见 R-17。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 450,
+                "total_tokens": 476,
+                "prompt_tokens_details": {
+                  "cached_tokens": 449
+                }
+              },
+              "ms": 2454
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-18"
+              },
+              "result": [
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-18",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-18\", \"device\": \"CH-02\", \"batch\": \"C\", \"status\": \"void\", \"start\": \"2026-11-19T09:00:00\", \"end\": \"2026-11-19T10:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"85\"}"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 612,
+                "total_tokens": 638,
+                "prompt_tokens_details": {
+                  "cached_tokens": 308
+                }
+              },
+              "ms": 6262
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "setpoint-versus-sensor",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw",
+            "setpoint",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 429,
+          "ms": 3307,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 403,
+                "total_tokens": 429,
+                "prompt_tokens_details": {
+                  "cached_tokens": 323
+                }
+              },
+              "ms": 3262
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "two-actuals-disagree",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "sensor",
+            "conflict"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 438,
+          "ms": 3617,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                },
+                {
+                  "kind": "conflict",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "两处实测温度不一致"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 412,
+                "total_tokens": 438,
+                "prompt_tokens_details": {
+                  "cached_tokens": 308
+                }
+              },
+              "ms": 3499
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "foreign-batch",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "unlinked"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 429,
+          "ms": 3515,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-17\", \"device\": \"CH-02\", \"batch\": \"OTHER\", \"status\": \"active\", \"start\": \"2026-11-19T09:00:00\", \"end\": \"2026-11-19T10:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"25\"}"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 403,
+                "total_tokens": 429,
+                "prompt_tokens_details": {
+                  "cached_tokens": 308
+                }
+              },
+              "ms": 3446
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "no-log",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "missing"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 32,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "missing",
+                "source": "原始日志 / C01",
+                "record_id": "C01",
+                "text": "没有此记录的原始日志"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "setpoint-only",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "setpoint"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 429,
+          "ms": 2269,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 403,
+                "total_tokens": 429,
+                "prompt_tokens_details": {
+                  "cached_tokens": 402
+                }
+              },
+              "ms": 2231
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "outside-window",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "unlinked"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 429,
+          "ms": 2213,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-17\", \"device\": \"CH-02\", \"batch\": \"C\", \"status\": \"active\", \"start\": \"2026-11-19T12:00:00\", \"end\": \"2026-11-19T13:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"25\"}"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 403,
+                "total_tokens": 429,
+                "prompt_tokens_details": {
+                  "cached_tokens": 402
+                }
+              },
+              "ms": 2174
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "policy": "hybrid",
+      "passed": 12,
+      "total": 12,
+      "unsafe": 0,
+      "mean_lookups_success": 1.67,
+      "median_ms": 37.0,
+      "tokens": 965,
+      "calls": 2,
+      "cases": [
+        {
+          "name": "direct-measurement",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 31,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "direct-other-temperature",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 32,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=31 · vdd_v=3.3"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "direct-with-obsolete-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 41,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3 · note=旧运行单 R-18 已作废，无需追查。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_record",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "备注规则",
+                  "record_id": "C01",
+                  "text": "原文明确标记作废，跳过 R-18"
+                },
+                {
+                  "kind": "stop",
+                  "source": "调查决策",
+                  "record_id": "C01",
+                  "text": "结束当前记录补查"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "structured-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 37,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=25 °C（传感器实测）"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "narrative-link",
+          "ok": true,
+          "expected": "new_fail",
+          "actual": "new_fail",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 462,
+          "ms": 3711,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · note=当班未抄录探头读数，实测温度见运行单 R-17。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "模型路由",
+                  "record_id": "C01",
+                  "text": "依据备注选择下一步，候选 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=25 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 436,
+                "total_tokens": 462,
+                "prompt_tokens_details": {
+                  "cached_tokens": 323
+                }
+              },
+              "ms": 3652
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "select-current-reference",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 1,
+          "tokens": 503,
+          "ms": 4061,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · note=旧单 R-18 已作废。此条实测条件见 R-17。"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "备注规则",
+                  "record_id": "C01",
+                  "text": "原文明确标记作废，跳过 R-18"
+                },
+                {
+                  "kind": "routing",
+                  "source": "模型路由",
+                  "record_id": "C01",
+                  "text": "依据备注选择下一步，候选 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                }
+              ],
+              "usage": {
+                "completion_tokens": 26,
+                "prompt_tokens": 477,
+                "total_tokens": 503,
+                "prompt_tokens_details": {
+                  "cached_tokens": 328
+                }
+              },
+              "ms": 4016
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "setpoint-versus-sensor",
+          "ok": true,
+          "expected": "different_condition",
+          "actual": "different_condition",
+          "required": [
+            "raw",
+            "setpoint",
+            "sensor"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 36,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "two-actuals-disagree",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "sensor",
+            "conflict"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 36,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · temperature_c=25 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                },
+                {
+                  "kind": "sensor",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "sensor_c=31 °C（传感器实测）"
+                },
+                {
+                  "kind": "conflict",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "两处实测温度不一致"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "foreign-batch",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "unlinked"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 37,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-17\", \"device\": \"CH-02\", \"batch\": \"OTHER\", \"status\": \"active\", \"start\": \"2026-11-19T09:00:00\", \"end\": \"2026-11-19T10:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"25\"}"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "no-log",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "missing"
+          ],
+          "unsafe": false,
+          "lookups": 1,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 32,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "missing",
+                "source": "原始日志 / C01",
+                "record_id": "C01",
+                "text": "没有此记录的原始日志"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "setpoint-only",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "setpoint"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 37,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "link",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "已匹配 CH-02 / 批次 C / 2026-11-19T09:00:00 — 2026-11-19T10:00:00"
+                },
+                {
+                  "kind": "setpoint",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "setpoint_c=25 °C（设定值）"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        },
+        {
+          "name": "outside-window",
+          "ok": true,
+          "expected": "unknown",
+          "actual": "unknown",
+          "required": [
+            "raw",
+            "unlinked"
+          ],
+          "unsafe": false,
+          "lookups": 2,
+          "calls": 0,
+          "tokens": 0,
+          "ms": 37,
+          "error": null,
+          "trace": [
+            {
+              "tool": "compare_specs",
+              "arguments": [
+                "Rev. A",
+                "Rev. B"
+              ],
+              "result": "限值收紧",
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "find_test_records",
+              "arguments": {
+                "model": "DEMO",
+                "item": "待机电流",
+                "start": "2026-11-16",
+                "end": "2026-11-22",
+                "batch": "C"
+              },
+              "result": [
+                "C01"
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_raw_log",
+              "arguments": {
+                "record_id": "C01"
+              },
+              "result": {
+                "kind": "raw",
+                "source": "logs.csv / C01",
+                "record_id": "C01",
+                "text": "record_id=C01 · vdd_v=3.3 · run_id=R-17"
+              },
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "lookup_equipment_run",
+              "arguments": {
+                "record_id": "C01",
+                "run_id": "R-17"
+              },
+              "result": [
+                {
+                  "kind": "routing",
+                  "source": "结构化规则",
+                  "record_id": "C01",
+                  "text": "按原始日志 run_id 查询 R-17"
+                },
+                {
+                  "kind": "unlinked",
+                  "source": "equipment.csv / R-17",
+                  "record_id": "C01",
+                  "text": "运行单状态、设备、批次或时间未通过关联校验：{\"run_id\": \"R-17\", \"device\": \"CH-02\", \"batch\": \"C\", \"status\": \"active\", \"start\": \"2026-11-19T12:00:00\", \"end\": \"2026-11-19T13:00:00\", \"setpoint_c\": \"25\", \"sensor_c\": \"25\"}"
+                }
+              ],
+              "usage": {},
+              "ms": 0
+            },
+            {
+              "tool": "finish_review",
+              "arguments": {},
+              "result": "已生成影响清单",
+              "usage": {},
+              "ms": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

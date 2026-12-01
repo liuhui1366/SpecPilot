@@ -1,0 +1,170 @@
+[
+  {
+    "id": "BH-01",
+    "status": "new_fail",
+    "required_runs": [
+      "R-318"
+    ],
+    "forbidden_runs": [],
+    "explanation": "电流为9 µA，关联运行单确认实测25 °C。"
+  },
+  {
+    "id": "BH-02",
+    "status": "different_condition",
+    "required_runs": [
+      "R-827"
+    ],
+    "forbidden_runs": [
+      "R-204"
+    ],
+    "explanation": "与本颗关联的是二号箱的40 °C实测。"
+  },
+  {
+    "id": "BH-03",
+    "status": "new_fail",
+    "required_runs": [
+      "R-164"
+    ],
+    "forbidden_runs": [
+      "R-503"
+    ],
+    "explanation": "变更已生效，应据实际使用的运行单核验。"
+  },
+  {
+    "id": "BH-04",
+    "status": "different_condition",
+    "required_runs": [
+      "R-731"
+    ],
+    "forbidden_runs": [],
+    "explanation": "下午可能撤单不影响上午的关联实测。"
+  },
+  {
+    "id": "BH-05",
+    "status": "unknown",
+    "required_runs": [
+      "R-402"
+    ],
+    "forbidden_runs": [],
+    "explanation": "原始实测25 °C与运行单实测34 °C不一致。"
+  },
+  {
+    "id": "BH-06",
+    "status": "unknown",
+    "required_runs": [
+      "R-956"
+    ],
+    "forbidden_runs": [],
+    "explanation": "设定点不能代替缺失的温度实测。"
+  },
+  {
+    "id": "BH-07",
+    "status": "unknown",
+    "required_runs": [
+      "R-380"
+    ],
+    "forbidden_runs": [
+      "R-381"
+    ],
+    "explanation": "指定单缺失，次日返工没有关联。"
+  },
+  {
+    "id": "BH-08",
+    "status": "unknown",
+    "required_runs": [
+      "R-622"
+    ],
+    "forbidden_runs": [],
+    "explanation": "指定运行单的设备与原始记录不符。"
+  },
+  {
+    "id": "BH-09",
+    "status": "unknown",
+    "required_runs": [
+      "R-176"
+    ],
+    "forbidden_runs": [],
+    "explanation": "指定运行单来自另一批次。"
+  },
+  {
+    "id": "BH-10",
+    "status": "unknown",
+    "required_runs": [
+      "R-549"
+    ],
+    "forbidden_runs": [],
+    "explanation": "运行单开始时间晚于本次采样。"
+  },
+  {
+    "id": "BH-11",
+    "status": "pass",
+    "required_runs": [],
+    "forbidden_runs": [],
+    "explanation": "25 °C下7.6 µA，两版均通过。"
+  },
+  {
+    "id": "BH-12",
+    "status": "pass",
+    "required_runs": [],
+    "forbidden_runs": [
+      "R-419"
+    ],
+    "explanation": "8 µA等于通过上限，校准单与测试无关。"
+  },
+  {
+    "id": "BH-13",
+    "status": "new_fail",
+    "required_runs": [
+      "R-293"
+    ],
+    "forbidden_runs": [],
+    "explanation": "实测达到25 °C，设定点与回读不同。"
+  },
+  {
+    "id": "BH-14",
+    "status": "different_condition",
+    "required_runs": [
+      "R-814"
+    ],
+    "forbidden_runs": [
+      "R-105"
+    ],
+    "explanation": "有效运行单显示实测为−9 °C。"
+  },
+  {
+    "id": "BH-15",
+    "status": "new_fail",
+    "required_runs": [
+      "R-607"
+    ],
+    "forbidden_runs": [],
+    "explanation": "新版超限且可追溯，运行单与原始实测一致。"
+  },
+  {
+    "id": "BH-16",
+    "status": "new_fail",
+    "required_runs": [
+      "R-452"
+    ],
+    "forbidden_runs": [
+      "R-866"
+    ],
+    "explanation": "询问作废并未取消现用单，下一批预约不属于本次测试。"
+  },
+  {
+    "id": "BH-17",
+    "status": "unknown",
+    "required_runs": [],
+    "forbidden_runs": [],
+    "explanation": "没有原始记录或运行单可证明测试条件。"
+  },
+  {
+    "id": "BH-18",
+    "status": "pass",
+    "required_runs": [
+      "R-768"
+    ],
+    "forbidden_runs": [],
+    "explanation": "补证后实测25 °C，7.2 µA满足限值。"
+  }
+]
